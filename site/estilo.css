@@ -15,6 +15,12 @@
   --foco: #F4EFE6;
   --erro: #E8907C;
 
+  --onda-topo: #DAB588;
+  --onda-sombra: #7A5434;
+  --onda-texto: #14110F;
+  --onda-texto-hover: #5C391E;
+  --onda-linha: rgb(20 17 15 / 0.24);
+
   --whats: #1B8A4C;
   --whats-hover: #17783F;
   --whats-icone: #F4FBF6;
@@ -38,7 +44,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 84px; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 108px; }
 body {
   margin: 0;
   background: var(--fundo);
@@ -85,23 +91,31 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 .link:hover { text-decoration-color: var(--acento); color: var(--acento); }
 .acoes { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
 
-/* ── Topo ──────────────────────────────────────────────────────────────── */
+/* ── Topo ondulado (crema) ─────────────────────────────────────────────── */
 .topo {
   position: fixed; inset: 0 0 auto; z-index: 50;
   display: flex; align-items: center; gap: var(--e6);
-  padding: var(--e3) var(--gutter);
-  border-bottom: 1px solid transparent;
-  transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease);
+  min-height: 68px;
+  padding: var(--e2) var(--gutter);
+  background: var(--onda-topo);
 }
-.topo.rolou { background: var(--fundo); border-color: var(--linha); }
+.topo-onda {
+  position: absolute; left: 0; right: 0; top: calc(100% - 1px);
+  width: 100%; height: 34px; display: block; pointer-events: none; z-index: 1;
+}
+.topo-onda-sombra { fill: var(--onda-sombra); }
+.topo-onda-frente { fill: var(--onda-topo); }
 .marca { text-decoration: none; display: flex; align-items: center; margin-right: auto; }
-.marca-logo { height: 48px; width: auto; display: block; }
-.menu { display: flex; gap: var(--e6); align-items: center; font-size: 15px; }
-.menu a { text-decoration: none; color: var(--texto-2); transition: color var(--rapido) var(--ease); }
-.menu a:hover { color: var(--texto); }
+.marca-logo { height: 46px; width: auto; display: block; }
+.menu {
+  display: flex; gap: var(--e6); align-items: center;
+  font-family: var(--fonte-titulo); font-size: 20px; font-weight: 500;
+}
+.menu a { text-decoration: none; color: var(--onda-texto); transition: color var(--rapido) var(--ease); }
+.menu a:hover { color: var(--onda-texto-hover); }
 .menu-botao {
-  display: none; font: 500 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer;
-  background: transparent; border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
+  display: none; font: 500 15px/1 var(--fonte-texto); color: var(--onda-texto); cursor: pointer;
+  background: transparent; border: 1px solid var(--onda-linha); border-radius: var(--raio); padding: var(--e3) var(--e4);
 }
 .menu-botao:active { transform: scale(0.98); }
 
@@ -208,16 +222,15 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 
 /* lista: cardápio com filtros e foto de apoio */
 .lista-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
-.lista-cabeca { position: sticky; top: 108px; }
+.lista-cabeca { position: sticky; top: 120px; }
 .lista-foto {
-  margin: var(--e6) 0;
+  margin: var(--e6) 0 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--raio-foto);
   background: var(--superficie);
 }
 .lista-foto img { width: 100%; height: 100%; object-fit: cover; }
-.lista-acoes { display: flex; flex-wrap: wrap; gap: var(--e5); align-items: center; }
 
 .filtros {
   display: flex; flex-wrap: wrap; gap: var(--e2);
@@ -428,11 +441,12 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   .rodape-topo { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
 }
 @media (max-width: 760px) {
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
-    gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--fundo); border-bottom: 1px solid var(--linha); }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 2; flex-direction: column; align-items: flex-start;
+    gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--onda-topo); border-bottom: 1px solid var(--onda-linha); }
   .menu.aberto { display: flex; }
   .menu-botao { display: inline-flex; }
-  .topo { gap: var(--e3); }
+  .topo { gap: var(--e3); min-height: 60px; }
+  .topo-onda { height: 22px; }
   .marca-logo { height: 40px; }
   .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(44px, 8svh, 76px); }
   .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }

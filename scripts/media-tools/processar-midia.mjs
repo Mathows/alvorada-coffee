@@ -125,6 +125,44 @@ async function processLogo() {
     .png()
     .toFile(testOut);
   console.log(`Saved logo background test: ${testOut}`);
+
+  // Dark espresso variant (#14110F) for the warm crema wavy header, reusing exact alpha channel
+  const darkR = 0x14, darkG = 0x11, darkB = 0x0F;
+  const darkBuf = Buffer.alloc(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    darkBuf[i * 4] = darkR;
+    darkBuf[i * 4 + 1] = darkG;
+    darkBuf[i * 4 + 2] = darkB;
+    darkBuf[i * 4 + 3] = outBuf[i * 4 + 3];
+  }
+  const logoDarkOut = path.join(ASSETS, "logo-escuro.png");
+  const testDarkOut = path.join(CONF, "logo-teste-onda.png");
+  const darkTrimmed = await sharp(darkBuf, { raw: { width, height, channels: 4 } })
+    .trim({ threshold: 1 })
+    .resize({ height: 340, fit: "inside", kernel: "lanczos3" })
+    .extend({
+      top: 10,
+      bottom: 10,
+      left: 10,
+      right: 10,
+      background: { r: darkR, g: darkG, b: darkB, alpha: 0 },
+    })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+  fs.writeFileSync(logoDarkOut, darkTrimmed);
+  const darkMeta = await sharp(darkTrimmed).metadata();
+  console.log(`Saved dark zero-halo logo: ${logoDarkOut} (${darkMeta.width}x${darkMeta.height}, ${darkTrimmed.length} bytes)`);
+
+  const compDarkLogo = await sharp(darkTrimmed)
+    .resize({ width: 700, height: 340, fit: "inside" })
+    .toBuffer();
+  await sharp({
+    create: { width: 800, height: 420, channels: 4, background: "#DAB588" },
+  })
+    .composite([{ input: compDarkLogo, gravity: "centre" }])
+    .png()
+    .toFile(testDarkOut);
+  console.log(`Saved dark logo crema test: ${testDarkOut}`);
 }
 
 function probeVideo(videoPath) {
