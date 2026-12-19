@@ -1,0 +1,122 @@
+{
+  "nome": "Alvorada Coffee",
+  "slug": "alvorada-coffee",
+  "negocio": "Cafeteria de cafés especiais, métodos filtrados e panificação de fermentação natural na Vila Ema, São José dos Campos – SP",
+  "publico": "Amantes de café especial, profissionais que trabalham ou fazem reuniões em ambiente calmo e apreciadores de gastronomia artesanal",
+  "acao": "reservar",
+  "identidade": {
+    "cores": {
+      "fundo": "#14110F",
+      "superficie": "#241A14",
+      "acento": "#C88A4B",
+      "texto": "#F4EFE6",
+      "secundaria": "#5E6D70"
+    },
+    "fontes": {
+      "titulo": "Cormorant Garamond",
+      "texto": "Plus Jakarta Sans"
+    },
+    "clima": [
+      "sensorial",
+      "acolhedor",
+      "de luz baixa"
+    ],
+    "tema": "escuro"
+  },
+  "logo": "fonte/logo-original.png",
+  "material_real": {
+    "fotos_proprias": "",
+    "cardapio": [
+      { "categoria": "Cafés especiais", "nome": "Espresso Alvorada (duplo)", "preco": "R$ 12" },
+      { "categoria": "Cafés especiais", "nome": "Flat White / Cappuccino Cremoso", "preco": "R$ 16" },
+      { "categoria": "Cafés especiais", "nome": "Coado V60 (microlote da semana)", "preco": "R$ 18" },
+      { "categoria": "Cafés especiais", "nome": "Cold Brew com Laranja Bahia", "preco": "R$ 19" },
+      { "categoria": "Panificação", "nome": "Croissant de Fermentação Natural", "preco": "R$ 18" },
+      { "categoria": "Panificação", "nome": "Pão de Queijo da Canastra (porção)", "preco": "R$ 16" },
+      { "categoria": "Panificação", "nome": "Torta Basca com Calda de Espresso", "preco": "R$ 26" }
+    ],
+    "precos": {
+      "Espresso Alvorada (duplo)": "R$ 12",
+      "Flat White / Cappuccino Cremoso": "R$ 16",
+      "Coado V60 (microlote da semana)": "R$ 18",
+      "Cold Brew com Laranja Bahia": "R$ 19",
+      "Croissant de Fermentação Natural": "R$ 18",
+      "Pão de Queijo da Canastra (porção)": "R$ 16",
+      "Torta Basca com Calda de Espresso": "R$ 26"
+    },
+    "horarios": "Terça a Sexta das 07h30 às 19h | Sábados e Domingos das 08h30 às 18h (fechado às segundas)",
+    "endereco": "Rua da Alvorada, 000 — Vila Ema, São José dos Campos – SP",
+    "numeros_reais": [
+      "Grãos 100% Arábica acima de 86 pontos",
+      "Torra fresca toda semana",
+      "14 microlotes brasileiros por ano",
+      "4,9 de avaliação"
+    ]
+  },
+  "copy": {
+    "frase_abertura": "Do grão à crema na Vila Ema",
+    "diferenciais": [
+      "Grãos 100% Arábica acima de 86 pontos",
+      "Torra fresca toda semana",
+      "14 microlotes brasileiros por ano",
+      "Panificação de fermentação natural"
+    ],
+    "textos_prontos": "A Alvorada Coffee nasceu do respeito ao tempo certo do café. Da escolha de pequenos produtores brasileiros à xícara servida ainda fumegante, cada manhã vira um ritual de precisão na Vila Ema.",
+    "depoimentos_reais": [
+      {
+        "texto": "O melhor espresso de São José. A Alvorada virou minha parada obrigatória antes do trabalho.",
+        "autor": "Lucas M."
+      },
+      {
+        "texto": "Ambiente impecável, luz baixa e aconchegante. Meu lugar favorito na Vila Ema para trabalhar à tarde.",
+        "autor": "Camila R."
+      },
+      {
+        "texto": "O V60 e a torta basca são absurdos. Experiência de cafeteria europeia.",
+        "autor": "Rafael T."
+      }
+    ]
+  },
+  "referencias": [
+    "Fotografia macro em baixa luz com recorte dourado de manhã cedo",
+    "Madeira escura, aço escovado e cerâmica artesanal ardósia (#5E6D70)"
+  ],
+  "whatsapp": {
+    "numero": "",
+    "mensagem": "Olá! Vi o projeto conceitual Alvorada Coffee no seu portfólio e gostaria de conversar."
+  },
+  "email_contato": "contato@alvoradacoffee.com.br",
+  "secoes": [
+    "frase: a casa e os 4 números da marca",
+    "foto-cheia: o espaço da cafeteria na Vila Ema",
+    "lista: cardápio com preços e filtro Cafés / Panificação",
+    "dupla: métodos filtrados (V60) e microlotes",
+    "depoimentos: clientes da Vila Ema",
+    "dupla: panificação de fermentação natural e espresso",
+    "perguntas: dúvidas práticas (amostra editável)",
+    "visita: endereço, horários, reserva por formulário e WhatsApp"
+  ],
+  "direcao": {
+    "negocio": "Cafeteria de cafés especiais, métodos filtrados e panificação de fermentação natural na Vila Ema, São José dos Campos.",
+    "acao": "Reservar mesa (com acesso direto ao cardápio e pedido rápido no WhatsApp).",
+    "carater": "Sensorial, acolhedor, de luz baixa e precisão.",
+    "mundo": "Grão torrado, madeira escura, aço escovado de máquina de espresso, cerâmica ardósia e os primeiros raios dourados da manhã.",
+    "momento": "O filme da abertura (do grão único à crema na xícara de cerâmica) e o cardápio tipografado com filtro por etapa.",
+    "assinatura": "O traço fino dourado (#C88A4B) do horizonte da alvorada e a pontuação dos microlotes (86+ pontos)."
+  },
+  "conceito": "Grão entre os dedos caindo no moedor → café recém-moído enchendo o porta-filtro → extração nua sob o grupo → fio dourado de crema enchendo a xícara de cerâmica ardósia.",
+  "midia": {
+    "video": "pronto",
+    "video_arquivo": "fonte/abertura-bruta.mp4",
+    "fotos": [
+      "geradas-local",
+      "do-video"
+    ],
+    "fotos_pasta": "fonte/fotos",
+    "ideia": "Do grão caindo no moedor até a xícara cheia de crema dourada."
+  },
+  "modelos": {
+    "video": "pronto-usuario",
+    "imagem": "nano-banana"
+  }
+}

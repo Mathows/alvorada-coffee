@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Alvorada Coffee · Cafés especiais na Vila Ema, São José dos Campos</title>
+  <meta name="description" content="Cafés especiais de microlotes acima de 86 pontos, métodos filtrados e panificação de fermentação natural na Vila Ema, São José dos Campos.">
+  <meta property="og:title" content="Alvorada Coffee">
+  <meta property="og:description" content="Do grão à crema na Vila Ema. Microlotes acima de 86 pontos, torra semanal e fermentação natural.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#14110F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Alvorada Coffee, início">
+    <img src="assets/logo.png" alt="Alvorada Coffee" class="marca-logo" width="521" height="360">
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#metodos">Métodos</a>
+    <a href="#visita">Visita</a>
+    <a href="#visita">Reservar mesa</a>
+  </nav>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <section id="inicio" class="cine" style="--altura: 480svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="Extração de espresso na Alvorada Coffee" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+      <div class="cine-progresso" aria-hidden="true"></div>
+
+      <div class="momento momento--primeiro ativo" data-de="0" data-ate="0.20" data-lado="esquerda">
+        <h1>Do grão à crema na Vila Ema</h1>
+        <p class="apoio">Cafés especiais de microlotes acima de 86 pontos, moídos na hora todos os dias</p>
+      </div>
+
+      <div class="momento" data-de="0.24" data-ate="0.46" data-lado="esquerda">
+        <p class="destaque">Moagem na hora para preservar cada nota aromática.</p>
+      </div>
+
+      <div class="momento" data-de="0.54" data-ate="0.72" data-lado="esquerda">
+        <p class="destaque">Extração precisa, corpo aveludado e zero atalhos.</p>
+      </div>
+
+      <div class="momento" data-de="0.76" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Crema dourada, servida na cerâmica artesanal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="casa" class="secao" data-secao="frase" aria-label="A Alvorada Coffee">
+    <div class="contem" data-revelar>
+      <hr class="traco-alvorada" aria-hidden="true">
+      <p class="frase-grande">A Alvorada Coffee nasceu do respeito ao tempo certo do café <span class="tom">na Vila Ema.</span></p>
+      <p class="frase-texto">Da escolha de pequenos produtores brasileiros à xícara servida ainda fumegante, o hábito de cada manhã ganha calma, luz baixa e precisão.</p>
+      <dl class="fatos--casa">
+        <div>
+          <dt>86+ pontos</dt>
+          <dd>Grãos 100% Arábica selecionados acima de 86 pontos</dd>
+        </div>
+        <div>
+          <dt>Semanal</dt>
+          <dd>Torra fresca toda semana em lotes pequenos</dd>
+        </div>
+        <div>
+          <dt>14 microlotes</dt>
+          <dd>Produtores brasileiros ao longo do ano</dd>
+        </div>
+        <div>
+          <dt>4,9 de 5</dt>
+          <dd>Avaliação dos clientes na Vila Ema</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/img/espaco.webp" alt="Balcão de madeira escura com máquina de espresso em aço escovado e xícaras de cerâmica ardósia sob luz dourada da manhã" loading="lazy">
+  </figure>
+
+  <section id="cardapio" class="secao" data-secao="lista">
+    <div class="contem lista-grade">
+      <div class="lista-cabeca" data-revelar>
+        <h2>O cardápio da casa</h2>
+        <p>Cafés extraídos na hora e panificação de fermentação natural para começar o dia ou acompanhar a tarde.</p>
+        <figure class="lista-foto">
+          <img src="assets/img/cardapio.webp" alt="Croissant de fermentação natural, fatia de torta basca com calda de espresso e xícara de cerâmica ardósia com crema dourada" loading="lazy">
+        </figure>
+        <div class="lista-acoes">
+          <a href="#visita" class="link">Reservar mesa</a>
+          <a href="#visita" class="link" data-whats>Pedir pelo WhatsApp</a>
+        </div>
+      </div>
+
+      <div data-revelar>
+        <div class="filtros" role="group" aria-label="Filtrar cardápio">
+          <button type="button" class="filtro-btn" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filtro-btn" data-filtro="cafes" aria-pressed="false">Cafés especiais</button>
+          <button type="button" class="filtro-btn" data-filtro="panificacao" aria-pressed="false">Panificação</button>
+        </div>
+
+        <div class="lista-bloco" data-categoria="cafes">
+          <p class="lista-grupo">Cafés especiais</p>
+          <ul class="itens">
+            <li class="item">
+              <div>
+                <h3>Espresso Alvorada (duplo)</h3>
+                <p>Extração precisa com crema dourada</p>
+              </div>
+              <span class="preco">R$ 12</span>
+            </li>
+            <li class="item">
+              <div>
+                <h3>Flat White / Cappuccino Cremoso</h3>
+                <p>Leite vaporizado sedoso sobre duplo</p>
+              </div>
+              <span class="preco">R$ 16</span>
+            </li>
+            <li class="item">
+              <div>
+                <h3>Coado V60 (microlote da semana)</h3>
+                <p>Extração limpa para abrir notas aromáticas</p>
+              </div>
+              <span class="preco">R$ 18</span>
+            </li>
+            <li class="item">
+              <div>
+                <h3>Cold Brew com Laranja Bahia</h3>
+                <p>Infusão lenta e finalização cítrica</p>
+              </div>
+              <span class="preco">R$ 19</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lista-bloco" data-categoria="panificacao">
+          <p class="lista-grupo">Panificação</p>
+          <ul class="itens">
+            <li class="item">
+              <div>
+                <h3>Croissant de Fermentação Natural</h3>
+                <p>Massa folhada de casca leve e dourada</p>
+              </div>
+              <span class="preco">R$ 18</span>
+            </li>
+            <li class="item">
+              <div>
+                <h3>Pão de Queijo da Canastra (porção)</h3>
+                <p>Assado na hora, casca fina e miolo macio</p>
+              </div>
+              <span class="preco">R$ 16</span>
+            </li>
+            <li class="item">
+              <div>
+                <h3>Torta Basca com Calda de Espresso</h3>
+                <p>Fatia cremosa com redução de café da casa</p>
+              </div>
+              <span class="preco">R$ 26</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodos" class="secao dupla" data-secao="dupla">
+    <div class="contem dupla-grade">
+      <figure class="dupla-foto" data-revelar>
+        <img src="assets/img/metodos.webp" alt="Preparo de café coado no método V60 com chaleira bico de ganso preta ao lado de xícara de cerâmica ardósia" loading="lazy">
+      </figure>
+      <div data-revelar>
+        <hr class="traco-alvorada" aria-hidden="true">
+        <h2>Métodos filtrados e torra semanal</h2>
+        <p>Nosso balcão trabalha com 14 microlotes brasileiros ao longo do ano. Cada origem chega com perfil próprio de torra e preparo, servido na temperatura certa.</p>
+        <dl class="fatos">
+          <dt>Origem</dt><dd>Pequenos produtores brasileiros, 100% Arábica acima de 86 pontos</dd>
+          <dt>Preparo</dt><dd>Coado V60, espresso duplo e cold brew</dd>
+          <dt>Ritmo</dt><dd>Torra fresca toda semana e moagem no momento do pedido</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="depoimentos" aria-label="Depoimentos">
+    <div class="contem depoimentos-grade" data-revelar>
+      <figure class="depoimento depoimento--destaque">
+        <blockquote>“O melhor espresso de São José. A Alvorada virou minha parada obrigatória antes do trabalho.”</blockquote>
+        <figcaption>Lucas M.</figcaption>
+      </figure>
+      <div class="depoimentos-secundarios">
+        <figure class="depoimento">
+          <blockquote>“Ambiente impecável, luz baixa e aconchegante. Meu lugar favorito na Vila Ema para trabalhar à tarde.”</blockquote>
+          <figcaption>Camila R.</figcaption>
+        </figure>
+        <figure class="depoimento">
+          <blockquote>“O V60 e a torta basca são absurdos. Experiência de cafeteria europeia.”</blockquote>
+          <figcaption>Rafael T.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Antes de chegar</h2>
+      <div data-revelar>
+        <details class="pergunta" data-amostra>
+          <summary>Tem Wi-Fi e tomadas para trabalhar</summary>
+          <p>As mesas do salão atendem quem vem trabalhar com notebook ou fazer reuniões tranquilas.</p>
+        </details>
+        <details class="pergunta" data-amostra>
+          <summary>Há opção de leite vegetal</summary>
+          <p>Consulte a disponibilidade do dia no balcão ou pelo WhatsApp antes da sua visita.</p>
+        </details>
+        <details class="pergunta" data-amostra>
+          <summary>Como funciona a reserva para grupos ou reuniões</summary>
+          <p>Use o formulário abaixo ou chame no WhatsApp informando dia, horário e número de pessoas.</p>
+        </details>
+        <details class="pergunta" data-amostra>
+          <summary>Onde estacionar na Vila Ema</summary>
+          <p>Há vagas nas vias próximas à Rua da Alvorada, 000 — Vila Ema, São José dos Campos – SP. Se precisar de orientação, envie mensagem.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita">
+    <div class="contem visita-grade">
+      <div class="visita-dados" data-revelar>
+        <hr class="traco-alvorada" aria-hidden="true">
+        <h2>Visite a Alvorada na Vila Ema</h2>
+        <p>Reserve sua mesa ou faça pedidos rápidos pelo WhatsApp antes de passar na cafeteria.</p>
+        <dl class="fatos">
+          <dt>Endereço</dt><dd>Rua da Alvorada, 000 — Vila Ema, São José dos Campos – SP</dd>
+          <dt>Horário</dt><dd>Terça a sexta das 07h30 às 19h. Sábados e domingos das 08h30 às 18h. Fechado às segundas.</dd>
+          <dt>E-mail</dt><dd>contato@alvoradacoffee.com.br</dd>
+        </dl>
+        <div class="acoes">
+          <a class="botao" data-whats href="#visita">Reservar pelo WhatsApp</a>
+          <a class="botao botao--secundario" href="https://www.google.com/maps/search/?api=1&query=Rua+da+Alvorada,+000,+Vila+Ema,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+
+      <form class="form" novalidate data-revelar>
+        <h3>Reservar mesa</h3>
+        <div class="campo">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">WhatsApp</label>
+          <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-motivo">Motivo da visita</label>
+          <select id="f-motivo" name="motivo" required>
+            <option value="cafe">Mesa para café</option>
+            <option value="trabalho">Mesa para trabalhar</option>
+            <option value="reuniao">Reunião</option>
+            <option value="retirada">Retirada rápida</option>
+          </select>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Data, horário e número de pessoas</label>
+          <textarea id="f-msg" name="mensagem" rows="3"></textarea>
+        </div>
+        <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="botao campo--inteiro">Enviar reserva</button>
+        <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <div class="rodape-topo">
+      <img src="assets/logo.png" alt="Alvorada Coffee" class="rodape-logo" width="521" height="360">
+      <figure class="rodape-crema">
+        <video src="assets/video/abertura.mp4" poster="assets/img/crema-final.webp" autoplay loop muted playsinline preload="metadata" aria-label="Extração de espresso na Alvorada Coffee, do grão à crema na xícara de cerâmica"></video>
+      </figure>
+    </div>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Endereço</p>
+        <p>Rua da Alvorada, 000 — Vila Ema, São José dos Campos – SP</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Horário</p>
+        <p>Terça a sexta das 07h30 às 19h</p>
+        <p>Sábados e domingos das 08h30 às 18h</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="#visita">WhatsApp (12) 90000-0000</a></p>
+        <p><a href="mailto:contato@alvoradacoffee.com.br">contato@alvoradacoffee.com.br</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Alvorada Coffee</p>
+        <p>© <span data-ano>2026</span></p>
+      </div>
+    </div>
+    <p class="rodape-aviso">Projeto conceitual de portfólio — marca, endereço e dados fictícios, sem vínculo com marcas reais.</p>
+  </div>
+</footer>
+
+<p class="aviso-demo" role="status" aria-live="polite" hidden></p>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" href="#visita">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="seletores.js"></script>
+</body>
+</html>

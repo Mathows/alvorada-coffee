@@ -1,0 +1,20 @@
+# Materiais brutos e arquivos locais (não publicados)
+fonte/
+*-bruta.mp4
+*.raw.mp4
+*-raw.*
+
+# Dependências e skills locais
+node_modules/
+scripts/media-tools/node_modules/
+.agents/
+
+# Sistema e arquivos temporários
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.log
+.env
+.env.local
