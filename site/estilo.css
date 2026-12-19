@@ -15,9 +15,6 @@
   --foco: #F4EFE6;
   --erro: #E8907C;
 
-  --onda-linha-frente: rgb(200 138 75 / 0.72);
-  --onda-linha-sombra: rgb(200 138 75 / 0.28);
-
   --whats: #1B8A4C;
   --whats-hover: #17783F;
   --whats-icone: #F4FBF6;
@@ -41,7 +38,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 108px; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 84px; }
 body {
   margin: 0;
   background: var(--fundo);
@@ -88,30 +85,18 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 .link:hover { text-decoration-color: var(--acento); color: var(--acento); }
 .acoes { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
 
-/* ── Topo transparente com ondulações ──────────────────────────────────── */
+/* ── Topo ──────────────────────────────────────────────────────────────── */
 .topo {
   position: fixed; inset: 0 0 auto; z-index: 50;
   display: flex; align-items: center; gap: var(--e6);
-  min-height: 68px;
-  padding: var(--e2) var(--gutter);
-  background: transparent;
-  transition: background-color var(--medio) var(--ease);
+  padding: var(--e3) var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease);
 }
-.topo.rolou { background: var(--fundo); }
-.topo-onda {
-  position: absolute; left: 0; right: 0; top: calc(100% - 1px);
-  width: 100%; height: 28px; display: block; pointer-events: none; z-index: 1;
-}
-.topo-onda-preenchimento { fill: transparent; transition: fill var(--medio) var(--ease); }
-.topo.rolou .topo-onda-preenchimento { fill: var(--fundo); }
-.topo-onda-linha-sombra { fill: none; stroke: var(--onda-linha-sombra); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.topo-onda-linha-frente { fill: none; stroke: var(--onda-linha-frente); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.topo.rolou { background: var(--fundo); border-color: var(--linha); }
 .marca { text-decoration: none; display: flex; align-items: center; margin-right: auto; }
-.marca-logo { height: 46px; width: auto; display: block; }
-.menu {
-  display: flex; gap: var(--e6); align-items: center;
-  font-family: var(--fonte-titulo); font-size: 20px; font-weight: 500;
-}
+.marca-logo { height: 48px; width: auto; display: block; }
+.menu { display: flex; gap: var(--e6); align-items: center; font-size: 15px; }
 .menu a { text-decoration: none; color: var(--texto-2); transition: color var(--rapido) var(--ease); }
 .menu a:hover { color: var(--texto); }
 .menu-botao {
@@ -223,7 +208,7 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 
 /* lista: cardápio com filtros e foto de apoio */
 .lista-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e9); align-items: start; }
-.lista-cabeca { position: sticky; top: 120px; }
+.lista-cabeca { position: sticky; top: 108px; }
 .lista-foto {
   margin: var(--e6) 0 0;
   aspect-ratio: 4 / 5;
@@ -442,12 +427,11 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   .rodape-topo { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
 }
 @media (max-width: 760px) {
-  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 2; flex-direction: column; align-items: flex-start;
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
     gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--fundo); border-bottom: 1px solid var(--linha); }
   .menu.aberto { display: flex; }
   .menu-botao { display: inline-flex; }
-  .topo { gap: var(--e3); min-height: 60px; }
-  .topo-onda { height: 20px; }
+  .topo { gap: var(--e3); }
   .marca-logo { height: 40px; }
   .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(44px, 8svh, 76px); }
   .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }
