@@ -120,10 +120,13 @@
       atualizarMomentos();
     }
 
+    let cursoCache = 1;
+    const recalcularCurso = () => {
+      cursoCache = Math.max(1, cine.offsetHeight - canvas.clientHeight);
+    };
     const progresso = () => {
       const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - canvas.clientHeight;
-      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+      return Math.min(1, Math.max(0, -r.top / cursoCache));
     };
 
     let ladoAtual = "";
@@ -169,24 +172,38 @@
 
     let raf = 0;
     const quadro = () => {
+      raf = 0;
       alvo = progresso() * (total - 1);
       if (iniciouPreCarga) carregar(Math.round(alvo));
       atual += (alvo - atual) * 0.18;
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
       atualizarMomentos();
-      raf = requestAnimationFrame(quadro);
+      if (Math.abs(alvo - atual) >= 0.05) {
+        raf = requestAnimationFrame(quadro);
+      }
+    };
+    const agendarQuadro = () => {
+      if (!raf && !mqReduzir.matches) raf = requestAnimationFrame(quadro);
     };
 
-    addEventListener("resize", ajustar);
+    const aoRedimensionar = () => {
+      if (mqReduzir.matches) return;
+      recalcularCurso();
+      ajustar();
+      agendarQuadro();
+    };
+    addEventListener("resize", aoRedimensionar, { passive: true });
+    addEventListener("scroll", agendarQuadro, { passive: true });
     function iniciar() {
-      cancelAnimationFrame(raf);
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
       document.documentElement.classList.toggle("estatico", mqReduzir.matches);
       sincronizarPoster();
       if (mqReduzir.matches) return;
+      recalcularCurso();
       ajustar();
       if (scrollY > 0) preCarregar();
-      raf = requestAnimationFrame(quadro);
+      agendarQuadro();
     }
     mqReduzir.addEventListener("change", iniciar);
     iniciar();
