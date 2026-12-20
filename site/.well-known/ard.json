@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:alvorada-coffee.pages.dev:docs:llms",
+      "displayName": "Alvorada Coffee Overview (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://alvorada-coffee.pages.dev/llms.txt",
+      "description": "Resumo estruturado das seções, cardápio e aviso de projeto conceitual de portfólio da cafeteria fictícia Alvorada Coffee.",
+      "representativeQueries": [
+        "o que é a Alvorada Coffee",
+        "qual é o cardápio da Alvorada Coffee",
+        "onde fica e qual o horário da Alvorada Coffee"
+      ],
+      "trustManifest": {
+        "identity": {
+          "publisher": "alvorada-coffee.pages.dev"
+        }
+      }
+    }
+  ]
+}

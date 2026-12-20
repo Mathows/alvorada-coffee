@@ -1,0 +1,15 @@
+# Alvorada Coffee
+
+> Cafeteria conceitual de portfólio especializada em cafés especiais de microlotes brasileiros acima de 86 pontos, métodos filtrados e panificação de fermentação natural na Vila Ema, São José dos Campos – SP. Marca, endereço, telefone e dados são fictícios, sem vínculo com estabelecimentos reais.
+
+## Seções da página
+
+- [Abertura](https://alvorada-coffee.pages.dev/#inicio): Apresentação cinematográfica da extração de espresso, do grão à crema na xícara de cerâmica.
+- [Sobre a casa](https://alvorada-coffee.pages.dev/#casa): Proposta da cafeteria e indicadores conceituais (86+ pontos, torra semanal, 14 microlotes por ano).
+- [Cardápio da casa](https://alvorada-coffee.pages.dev/#cardapio): Lista de cafés especiais (espresso duplo, flat white, coado V60, cold brew) e panificação artesanal com filtro por categoria.
+- [Métodos filtrados](https://alvorada-coffee.pages.dev/#metodos): Detalhes de origem, preparo e torra semanal dos microlotes.
+- [Visita e reserva](https://alvorada-coffee.pages.dev/#visita): Endereço fictício, horários ilustrativos e formulário de demonstração para reservas.
+
+## Recursos para agentes
+
+- [ARD Manifest](https://alvorada-coffee.pages.dev/.well-known/ard.json): Catálogo de descoberta de recursos agênticos do domínio.

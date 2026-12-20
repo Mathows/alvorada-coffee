@@ -5,10 +5,20 @@
   document.documentElement.classList.toggle("estatico", reduzir);
   const celular = matchMedia("(max-width: 760px)").matches;
 
-  /* ── Pôster estático e vídeo do rodapé em movimento reduzido ──────────── */
+  /* ── Pôster estático e vídeo do rodapé sob demanda ────────────────────── */
   const poster = document.querySelector(".cine-poster");
   const posterInicial = poster ? poster.getAttribute("src") : "";
   const videoRodape = document.querySelector(".rodape-crema video");
+  let videoCarregado = false;
+  const carregarVideoRodape = () => {
+    if (!videoRodape || videoCarregado || mqReduzir.matches) return;
+    if (videoRodape.dataset.src && !videoRodape.getAttribute("src")) {
+      videoRodape.src = videoRodape.dataset.src;
+      videoRodape.load();
+    }
+    videoCarregado = true;
+    videoRodape.play().catch(() => {});
+  };
   const sincronizarPoster = () => {
     if (poster) {
       poster.setAttribute("src", mqReduzir.matches ? "assets/img/crema-final.webp" : posterInicial);
@@ -16,11 +26,24 @@
     if (videoRodape) {
       if (mqReduzir.matches) {
         videoRodape.pause();
-      } else {
+      } else if (videoCarregado) {
         videoRodape.play().catch(() => {});
       }
     }
   };
+  if (videoRodape) {
+    if ("IntersectionObserver" in window) {
+      const ioVideo = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          carregarVideoRodape();
+          ioVideo.disconnect();
+        }
+      }, { rootMargin: "450px 0px" });
+      ioVideo.observe(videoRodape);
+    } else {
+      carregarVideoRodape();
+    }
+  }
   sincronizarPoster();
 
   /* ── Rolagem que toca o filme ─────────────────────────────────────────── */
@@ -45,13 +68,26 @@
       return (quadros[i] = img);
     };
 
+    let iniciouPreCarga = false;
     carregar(0);
     function preCarregar() {
+      if (iniciouPreCarga) return;
+      iniciouPreCarga = true;
       const fila = [], vistos = new Set([0]);
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!vistos.has(i)) { vistos.add(i); fila.push(i); }
+      for (const passo of [16, 8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!vistos.has(i)) { vistos.add(i); fila.push(i); }
       let k = 0;
       const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
       lote();
+    }
+    const eventosInicio = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"];
+    const dispararPreCarga = () => {
+      eventosInicio.forEach((ev) => removeEventListener(ev, dispararPreCarga));
+      preCarregar();
+    };
+    if (scrollY > 0) {
+      preCarregar();
+    } else {
+      eventosInicio.forEach((ev) => addEventListener(ev, dispararPreCarga, { passive: true }));
     }
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
@@ -134,6 +170,7 @@
     let raf = 0;
     const quadro = () => {
       alvo = progresso() * (total - 1);
+      if (iniciouPreCarga) carregar(Math.round(alvo));
       atual += (alvo - atual) * 0.18;
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
@@ -148,7 +185,7 @@
       sincronizarPoster();
       if (mqReduzir.matches) return;
       ajustar();
-      preCarregar();
+      if (scrollY > 0) preCarregar();
       raf = requestAnimationFrame(quadro);
     }
     mqReduzir.addEventListener("change", iniciar);
