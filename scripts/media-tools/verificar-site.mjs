@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const site = process.argv[2] || "c:/Dev/cafeteria-alvorada-coffee/site";
-const briefPath = process.argv[3] || "c:/Dev/cafeteria-alvorada-coffee/brief.json";
+// Raiz do repositório, calculada a partir da pasta deste script (scripts/media-tools → ../..)
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const site = process.argv[2] || path.join(ROOT, "alvorada-coffee-web");
+const briefPath = process.argv[3] || path.join(ROOT, "brief.json");
 
 const tecErros = [];
 const tecAvisos = [];

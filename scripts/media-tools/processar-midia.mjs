@@ -1,12 +1,14 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import ffmpegPath from "ffmpeg-static";
 import sharp from "sharp";
 
-const ROOT = "c:/Dev/cafeteria-alvorada-coffee";
+// Raiz do repositório, calculada a partir da pasta deste script (scripts/media-tools → ../..)
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FONTE = path.join(ROOT, "fonte");
-const SITE = path.join(ROOT, "site");
+const SITE = path.join(ROOT, "alvorada-coffee-web");
 const ASSETS = path.join(SITE, "assets");
 const FRAMES = path.join(ASSETS, "frames");
 const IMG_OUT = path.join(ASSETS, "img");
