@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/alvorada-coffee-api/">
+    <Project Path="alvorada-coffee-api/AlvoradaCoffee.Api.csproj" />
+  </Folder>
+  <Folder Name="/alvorada-coffee-core/">
+    <Project Path="alvorada-coffee-core/AlvoradaCoffee.Core.csproj" />
+  </Folder>
+</Solution>

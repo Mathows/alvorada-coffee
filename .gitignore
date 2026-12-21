@@ -18,3 +18,10 @@ Desktop.ini
 *.log
 .env
 .env.local
+
+# .NET (saída de build e arquivos locais de IDE)
+bin/
+obj/
+.vs/
+*.user
+TestResults/
