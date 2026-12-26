@@ -1,6 +1,72 @@
-@AlvoradaCoffee.Api_HostAddress = http://localhost:5041
+@api = http://localhost:5041
+@chaveAdmin = chave-local-de-desenvolvimento
 
-GET {{AlvoradaCoffee.Api_HostAddress}}/weatherforecast/
+### Saúde da API e do banco
+GET {{api}}/health
+
+### Cardápio completo
+GET {{api}}/api/cardapio
 Accept: application/json
 
-###
+### Cardápio filtrado por categoria (CafesEspeciais ou Panificacao)
+GET {{api}}/api/cardapio?categoria=Panificacao
+Accept: application/json
+
+### Um item do cardápio
+GET {{api}}/api/cardapio/1
+
+### Item inexistente → 404
+GET {{api}}/api/cardapio/999
+
+### Criar reserva → 201
+# Ajuste a data: de 1 hora a 60 dias à frente, terça a domingo, dentro do horário.
+POST {{api}}/api/reservas
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "telefone": "(12) 99876-5432",
+  "email": "maria@exemplo.com",
+  "quantidadePessoas": 2,
+  "dataHora": "2027-01-05T09:00:00-03:00",
+  "observacao": "Mesa perto da tomada, se possível"
+}
+
+### Reserva numa segunda-feira → 400 (regra de negócio)
+POST {{api}}/api/reservas
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "telefone": "(12) 99876-5432",
+  "email": "maria@exemplo.com",
+  "quantidadePessoas": 2,
+  "dataHora": "2027-01-04T09:00:00-03:00"
+}
+
+### Campos faltando → 400 (validação de formato)
+POST {{api}}/api/reservas
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza"
+}
+
+### [Admin] Reservas de um dia
+GET {{api}}/api/admin/reservas?data=2027-01-05
+X-Admin-Key: {{chaveAdmin}}
+
+### [Admin] Reservas pendentes
+GET {{api}}/api/admin/reservas?status=Pendente
+X-Admin-Key: {{chaveAdmin}}
+
+### [Admin] Confirmar reserva 1
+POST {{api}}/api/admin/reservas/1/confirmar
+X-Admin-Key: {{chaveAdmin}}
+
+### [Admin] Cancelar reserva 1
+POST {{api}}/api/admin/reservas/1/cancelar
+X-Admin-Key: {{chaveAdmin}}
+
+### [Admin] Sem chave → 401
+GET {{api}}/api/admin/reservas
