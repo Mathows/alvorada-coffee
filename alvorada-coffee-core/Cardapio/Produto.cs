@@ -45,11 +45,11 @@ public class Produto
     private static string ValidarDescricao(string descricao)
     {
         if (string.IsNullOrWhiteSpace(descricao))
-            throw new RegraDeNegocioException("A descrição do produto é obrigatória");
+            throw new RegraDeNegocioException("A descrição do produto é obrigatória.");
         descricao = descricao.Trim();
 
         if (descricao.Length > DescricaoTamanhoMaximo)
-            throw new RegraDeNegocioException("A descrição não deve passar de 200 caracteres");
+            throw new RegraDeNegocioException($"A descrição do produto deve ter no máximo {DescricaoTamanhoMaximo} caracteres.");
 
         return descricao;
     }
@@ -60,7 +60,7 @@ public class Produto
             throw new RegraDeNegocioException("O preço do produto deve ser maior que zero.");
         
         if(decimal.Round(preco,2) != preco)
-            throw new RegraDeNegocioException("O preço do produto deve ter no máximo duas casas decimais");
+            throw new RegraDeNegocioException("O preço do produto deve ter no máximo duas casas decimais.");
         return preco;
     }
 
