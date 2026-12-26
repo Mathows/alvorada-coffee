@@ -332,6 +332,7 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .campo { display: grid; gap: var(--e2); }
 .campo--inteiro { grid-column: 1 / -1; }
 .campo label { font-size: 15px; color: var(--texto-2); }
+.campo input[type=date], .campo input[type=time] { color-scheme: dark; }
 .campo input, .campo textarea, .campo select {
   width: 100%; font: inherit; color: var(--texto); background: var(--fundo);
   border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);

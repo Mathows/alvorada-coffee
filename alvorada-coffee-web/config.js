@@ -8,6 +8,13 @@ window.SITE = {
     mensagem: "Olá! Vi o projeto conceitual Alvorada Coffee no seu portfólio e gostaria de conversar.",
   },
 
+  api: {
+    // Endereço da Alvorada Coffee API, sem barra no final (ex.: "https://api.exemplo.com").
+    // Preenchido = o formulário grava a reserva pela API (POST /api/reservas).
+    // Vazio = o formulário envia por e-mail (Web3Forms ou FormSubmit), como antes.
+    url: "",
+  },
+
   contato: {
     email: "contato@alvoradacoffee.com.br",
     web3formsChave: "",

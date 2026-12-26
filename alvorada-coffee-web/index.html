@@ -17,7 +17,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"></noscript>
   <link rel="preload" as="image" href="assets/frames/poster.webp">
-  <link rel="stylesheet" href="estilo.css?v=2">
+  <link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 
@@ -268,18 +268,21 @@
           <label for="f-email">E-mail</label>
           <input id="f-email" name="email" type="email" autocomplete="email" required>
         </div>
-        <div class="campo campo--inteiro">
-          <label for="f-motivo">Motivo da visita</label>
-          <select id="f-motivo" name="motivo" required>
-            <option value="cafe">Mesa para café</option>
-            <option value="trabalho">Mesa para trabalhar</option>
-            <option value="reuniao">Reunião</option>
-            <option value="retirada">Retirada rápida</option>
-          </select>
+        <div class="campo">
+          <label for="f-data">Data</label>
+          <input id="f-data" name="data" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="f-hora">Horário</label>
+          <input id="f-hora" name="hora" type="time" min="07:30" max="18:00" step="900" required>
         </div>
         <div class="campo campo--inteiro">
-          <label for="f-msg">Data, horário e número de pessoas</label>
-          <textarea id="f-msg" name="mensagem" rows="3"></textarea>
+          <label for="f-pessoas">Número de pessoas</label>
+          <input id="f-pessoas" name="pessoas" type="number" min="1" max="20" value="2" inputmode="numeric" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Observação (opcional)</label>
+          <textarea id="f-msg" name="observacao" rows="3" maxlength="500" placeholder="Aniversário, cadeira para bebê, mesa com tomada…"></textarea>
         </div>
         <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="botao campo--inteiro">Enviar reserva</button>
@@ -328,8 +331,8 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
 </a>
 
-<script src="config.js?v=2" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="config.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 <script src="seletores.js?v=2" defer></script>
 </body>
 </html>

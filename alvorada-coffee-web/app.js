@@ -295,11 +295,71 @@
     });
   }
 
-  /* ── Formulário → e-mail ──────────────────────────────────────────────── */
+  /* ── Formulário → API de reservas (ou e-mail, se a API não estiver configurada) ── */
   if (formEl && S.contato) {
     const status = formEl.querySelector(".form-status");
     const botao = formEl.querySelector("button[type=submit]");
     const avisar = (txt, tipo) => { status.textContent = txt; status.className = `form-status campo--inteiro ${tipo || ""}`; };
+    const apiUrl = String((S.api && S.api.url) || "").replace(/\/+$/, "");
+
+    // Datas aceitas: de hoje até 60 dias. A API confere de novo (o navegador nunca é a última palavra).
+    const campoData = formEl.elements.data;
+    if (campoData) {
+      const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const hoje = new Date();
+      campoData.min = iso(hoje);
+      campoData.max = iso(new Date(hoje.getTime() + 60 * 86400000));
+    }
+
+    const campoValido = (c) => {
+      if (c.tagName === "SELECT" || ["number", "date", "time"].includes(c.type)) return c.value !== "" && c.validity.valid;
+      if (c.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value);
+      return c.value.trim().length > 1;
+    };
+
+    // Erros da API chegam como ProblemDetails: "detail" (regra de negócio) ou "errors" (campos).
+    const mensagemDeErro = async (r) => {
+      if (r.status === 429) return "Muitas tentativas seguidas. Tente de novo em alguns minutos.";
+      const j = await r.json().catch(() => null);
+      if (j && j.errors) return Object.values(j.errors).flat()[0];
+      return (j && j.detail) || S.contato.falha || "Não foi possível enviar agora";
+    };
+
+    const enviarParaApi = async (d) => {
+      const r = await fetch(`${apiUrl}/api/reservas`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          nome: d.nome,
+          telefone: d.telefone,
+          email: d.email,
+          quantidadePessoas: Number(d.pessoas),
+          // Horário de São Paulo. O Brasil não tem horário de verão desde 2019: o fuso é sempre -03:00.
+          dataHora: `${d.data}T${d.hora}:00-03:00`,
+          observacao: d.observacao || null,
+        }),
+      });
+      if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { mensagem: await mensagemDeErro(r) });
+    };
+
+    const enviarPorEmail = async (d) => {
+      const assunto = S.contato.assunto || `Novo contato pelo site ${S.nome || ""}`;
+      let url, corpo;
+      if (S.contato.web3formsChave) {
+        url = "https://api.web3forms.com/submit";
+        corpo = { access_key: S.contato.web3formsChave, subject: assunto, from_name: S.nome, ...d };
+      } else {
+        url = `https://formsubmit.co/ajax/${encodeURIComponent(S.contato.email)}`;
+        corpo = { _subject: assunto, _template: "table", _captcha: "false", ...d };
+      }
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(corpo),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
+    };
 
     formEl.addEventListener("submit", async (ev) => {
       ev.preventDefault();
@@ -307,7 +367,7 @@
       let valido = true;
       formEl.querySelectorAll("[required]").forEach((c) => {
         if (c.matches(":disabled")) return;
-        const ok = c.tagName === "SELECT" ? c.validity.valid : c.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value) : c.value.trim().length > 1;
+        const ok = campoValido(c);
         c.closest(".campo").classList.toggle("erro", !ok);
         c.setAttribute("aria-invalid", String(!ok));
         if (c.nextElementSibling?.matches(".seletor-cine")) c.nextElementSibling.setAttribute("aria-invalid", String(!ok));
@@ -317,32 +377,17 @@
 
       const dados = Object.fromEntries(new FormData(formEl));
       delete dados._honey;
-      const assunto = S.contato.assunto || `Novo contato pelo site ${S.nome || ""}`;
-      let url, corpo;
-      if (S.contato.web3formsChave) {
-        url = "https://api.web3forms.com/submit";
-        corpo = { access_key: S.contato.web3formsChave, subject: assunto, from_name: S.nome, ...dados };
-      } else {
-        url = `https://formsubmit.co/ajax/${encodeURIComponent(S.contato.email)}`;
-        corpo = { _subject: assunto, _template: "table", _captcha: "false", ...dados };
-      }
 
       botao.disabled = true;
       avisar("Enviando");
       try {
-        const r = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(corpo),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
+        await (apiUrl ? enviarParaApi(dados) : enviarPorEmail(dados));
         formEl.reset();
         if (window.atualizarSeletores) window.atualizarSeletores();
         avisar(S.contato.sucesso || "Recebemos sua reserva", "ok");
       } catch (e) {
         console.warn("Falha no envio do formulário:", e);
-        avisar(S.contato.falha || "Não foi possível enviar agora", "falha");
+        avisar(e.mensagem || S.contato.falha || "Não foi possível enviar agora", "falha");
       } finally {
         botao.disabled = false;
       }
