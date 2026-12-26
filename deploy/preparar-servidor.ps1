@@ -27,8 +27,8 @@ scp -i $ChaveSsh @arquivos "${destino}:/tmp/alvorada-deploy/"
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao copiar arquivos (scp).' }
 
 Write-Host "==> Instalando e configurando o servidor para $Dominio (alguns minutos)" -ForegroundColor Cyan
-# sed remove um eventual \r (fim de linha do Windows) antes de executar no Linux
-ssh -i $ChaveSsh $destino "sed -i 's/\r$//' /tmp/alvorada-deploy/*.sh && sudo bash /tmp/alvorada-deploy/instalar-servidor.sh $Dominio"
+# sed remove um eventual \r (fim de linha do Windows) de todos os arquivos antes de usar no Linux
+ssh -i $ChaveSsh $destino "sed -i 's/\r$//' /tmp/alvorada-deploy/* && sudo bash /tmp/alvorada-deploy/instalar-servidor.sh $Dominio"
 if ($LASTEXITCODE -ne 0) { throw 'A instalação falhou: veja as mensagens acima.' }
 
 Write-Host ""

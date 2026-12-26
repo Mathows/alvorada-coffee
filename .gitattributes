@@ -1,2 +1,6 @@
-# Scripts executados no Linux precisam de fim de linha LF, mesmo quando o repositório é clonado no Windows.
+# Arquivos executados ou lidos no Linux precisam de fim de linha LF,
+# mesmo quando o repositório é clonado no Windows (onde o Git converteria para CRLF).
 *.sh text eol=lf
+deploy/*.service text eol=lf
+deploy/*.conf text eol=lf
+deploy/Caddyfile text eol=lf
