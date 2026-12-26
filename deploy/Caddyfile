@@ -1,0 +1,6 @@
+# Caddy: proxy reverso com HTTPS automático (certificado Let's Encrypt emitido e renovado sozinho).
+# O instalar-servidor.sh troca API_DOMINIO pelo domínio real e copia para /etc/caddy/Caddyfile.
+API_DOMINIO {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:5000
+}

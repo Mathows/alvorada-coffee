@@ -1,0 +1,35 @@
+# Serviço systemd da Alvorada Coffee API.
+# Instalado em /etc/systemd/system/alvorada-api.service pelo instalar-servidor.sh.
+[Unit]
+Description=Alvorada Coffee API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=alvorada
+Group=alvorada
+WorkingDirectory=/opt/alvorada-api
+ExecStart=/opt/alvorada-api/AlvoradaCoffee.Api
+Restart=always
+RestartSec=5
+
+# Segredos (connection string e chave de admin) ficam fora do repositório, com permissão 600.
+EnvironmentFile=/etc/alvorada-api.env
+Environment=ASPNETCORE_ENVIRONMENT=Production
+# Só escuta localmente: quem fala com a internet é o Caddy (HTTPS).
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5000
+# Sem ICU: menos memória e nenhuma dependência extra. O fuso horário vem do tzdata do Ubuntu.
+Environment=DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+# Teto do heap gerenciado: 256 MB (hexadecimal). Com folga para o PostgreSQL e o sistema na VM de 1 GB.
+Environment=DOTNET_GCHeapHardLimit=0x10000000
+MemoryMax=400M
+
+# Endurecimento: o processo não ganha privilégios e enxerga o sistema de arquivos como somente leitura.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
